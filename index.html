@@ -156,6 +156,8 @@
     <section aria-label="World Aid Walk in numbers" class="relative z-10 -mt-14 sm:-mt-16">
       <div class="container-x">
         <div class="card grid grid-cols-2 divide-navy/10 overflow-hidden p-2 shadow-lift lg:grid-cols-4 lg:divide-x" data-stats data-reveal></div>
+        <!-- headline sponsor strip -->
+        <div class="mt-6 flex justify-center" data-sponsor-ribbon></div>
       </div>
     </section>
 
@@ -301,8 +303,11 @@
           <p class="text-navy/70 lg:col-span-7" data-html="sponsors.intro" data-reveal></p>
         </div>
 
+        <!-- headline sponsor (the item with featured: true in config.js) -->
+        <div class="mt-10" data-sponsor-featured></div>
+
         <!-- match funding highlight -->
-        <div class="mt-10 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-4xl bg-lime px-6 py-6 text-navy sm:flex-row sm:px-10" data-reveal>
+        <div class="mt-6 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-4xl bg-lime px-6 py-6 text-navy sm:flex-row sm:px-10" data-reveal>
           <p class="font-display text-2xl leading-tight sm:text-3xl" data-text="sponsors.matchHeadline">Every £1 you raise is doubled</p>
           <div class="flex items-center gap-3 font-display text-3xl" aria-hidden="true">
             <span class="grid h-16 w-16 place-items-center rounded-full bg-white shadow-soft">£1</span>
@@ -311,7 +316,7 @@
           </div>
         </div>
 
-        <div class="mt-6 grid gap-4 md:grid-cols-3" data-sponsors></div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2" data-sponsors></div>
       </div>
     </section>
 

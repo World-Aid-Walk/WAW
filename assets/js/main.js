@@ -407,9 +407,50 @@
      SPONSORS
      ================================================================ */
   function renderSponsors() {
+    const all = get("sponsors.items") || [];
+    const featured = all.find((s) => s.featured);
+    const rest = all.filter((s) => s !== featured);
+    const year = get("event.year");
+
+    // big headline-sponsor card
+    const feat = $("[data-sponsor-featured]");
+    if (feat && featured) {
+      feat.innerHTML = `
+      <a href="${esc(featured.url)}"${ext(featured.url)} class="card group grid overflow-hidden transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" data-reveal>
+        <span class="relative grid min-h-[11rem] place-items-center overflow-hidden" style="background:${esc(featured.logoBg || "#272151")}">
+          <span class="pointer-events-none absolute -bottom-6 -left-4 rotate-[24deg] opacity-[0.09]">${foot("l", "#ffffff", 90)}</span>
+          <span class="pointer-events-none absolute -right-3 -top-6 rotate-[200deg] opacity-[0.09]">${foot("r", "#ffffff", 70)}</span>
+          ${featured.logo
+            ? `<img src="${esc(ROOT + featured.logo)}" alt="${esc(featured.name)} logo" width="400" height="400" loading="lazy" class="relative h-36 w-36 transition duration-500 group-hover:scale-105 sm:h-40 sm:w-40" />`
+            : `<span class="relative grid h-20 w-20 place-items-center rounded-3xl bg-navy text-lime"><span class="h-10 w-10">${ICONS[featured.icon] || ICONS.heart}</span></span>`}
+        </span>
+        <span class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+          <span class="inline-flex w-fit items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-lime-700">${esc(featured.role || "Headline sponsor")} · ${esc(year)}</span>
+          <span class="mt-3 block font-display text-3xl leading-[1.02] sm:text-4xl">${esc(featured.name)}</span>
+          <span class="mt-3 block max-w-xl leading-relaxed text-navy/70">${esc(fmt(featured.text))}</span>
+          <span class="mt-5 inline-flex items-center gap-1.5 font-extrabold text-navy">Visit ${esc(featured.name)} <span class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">${ICONS.external}</span></span>
+        </span>
+      </a>`;
+    }
+
+    // slim strip under the stats
+    const rib = $("[data-sponsor-ribbon]");
+    if (rib && featured) {
+      const small = featured.logoSmall || featured.logo;
+      rib.innerHTML = `
+      <a href="#sponsors" class="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-5 shadow-soft ring-1 ring-navy/[0.06] transition hover:-translate-y-0.5 hover:shadow-lift" data-reveal>
+        ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-10 w-10 rounded-full" />` : ""}
+        <span class="flex flex-col whitespace-nowrap leading-tight sm:flex-row sm:items-center sm:gap-3">
+          <span class="text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-navy/50">${esc(featured.role || "Headline sponsor")}</span>
+          <span class="font-display text-sm text-navy">${esc(featured.name)}</span>
+        </span>
+      </a>`;
+    }
+
+    // the other sponsors
     const host = $("[data-sponsors]");
     if (!host) return;
-    host.innerHTML = (get("sponsors.items") || []).map((s, i) => `
+    host.innerHTML = rest.map((s, i) => `
       <a href="${esc(s.url)}"${ext(s.url)} class="card group flex gap-4 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lift" data-reveal style="--d:${i * 0.08}s">
         <span class="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-navy text-lime transition group-hover:rotate-[-8deg] group-hover:bg-lime group-hover:text-navy"><span class="h-6 w-6">${ICONS[s.icon] || ICONS.heart}</span></span>
         <span class="block">

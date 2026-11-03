@@ -224,6 +224,10 @@ window.WAW_CONFIG = {
       {
         name: "Number 10 Advocates",
         role: "Headline sponsor",
+        featured: true, // shows as the big card + in the strip under the stats + footer
+        logo: "assets/images/sponsors/number-10-advocates.webp",
+        logoSmall: "assets/images/sponsors/number-10-advocates-96.webp",
+        logoBg: "#707176", // same grey as the logo so it blends into the panel
         icon: "scales",
         text: "A Guernsey law firm at 10 Lefebvre Street, by the Royal Court — nine dedicated lawyers delivering exceptional legal services with a personal touch.",
         url: "https://number10advocates.com/",

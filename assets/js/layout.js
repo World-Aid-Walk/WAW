@@ -223,6 +223,15 @@
       <div class="col-span-2 lg:col-span-4">
         <p class="max-w-xs text-white/70">${esc(fmt(F.blurb || ""))}</p>
         <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white/80">Guernsey registered charity no. ${esc(site.charityNumber || "")}</p>
+        ${(() => {
+          const sp = (CFG.sponsors && CFG.sponsors.items || []).find((x) => x.featured);
+          if (!sp) return "";
+          const img = sp.logoSmall || sp.logo;
+          return `<a href="${esc(sp.url)}" target="_blank" rel="noopener" class="mt-6 flex w-fit items-center gap-3 rounded-2xl bg-white/[0.06] p-2 pr-4 transition hover:bg-white/10">
+            ${img ? `<img src="${ROOT}${esc(img)}" alt="" width="96" height="96" loading="lazy" class="h-11 w-11 rounded-xl" />` : ""}
+            <span><span class="block text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-lime-300">${esc(sp.role || "Headline sponsor")}</span><span class="block text-sm font-bold text-white">${esc(sp.name)}</span></span>
+          </a>`;
+        })()}
       </div>
       <div class="lg:col-span-2">
         <h3 class="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-lime-300">Explore</h3>
