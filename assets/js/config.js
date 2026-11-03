@@ -63,7 +63,6 @@ window.WAW_CONFIG = {
      HERO (the big video bit at the top)
      ------------------------------------------------------------------ */
   hero: {
-    eyebrow: "Guernsey's charity walk · since 1970",
     bigText: "MAY 3",
     smallText: "{year}",
     sticker: "Since 1970",
@@ -235,6 +234,8 @@ window.WAW_CONFIG = {
       {
         name: "Overseas Aid & Development Commission",
         role: "Match funding",
+        badge: "£1 → £2", // little highlight bubble on the card (delete to hide)
+        badgeText: "Every £1 doubled",
         icon: "globe",
         text: "\"Helping the world's least developed countries through a hand up rather than a hand-out.\" Their match funding doubles every £1 raised.",
         url: "https://www.gov.gg/overseasaid",

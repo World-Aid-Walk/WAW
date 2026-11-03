@@ -93,9 +93,7 @@
       <div class="container-x relative w-full pb-32 pt-32 sm:pb-36 lg:pb-40" data-hero-content>
         <div class="grid items-end gap-10 lg:grid-cols-12">
           <div class="lg:col-span-8">
-            <p class="eyebrow eyebrow-light" data-text="hero.eyebrow" data-hero-in>Guernsey's charity walk</p>
-
-            <h1 class="mt-6 font-display uppercase">
+            <h1 class="font-display uppercase">
               <span class="sr-only">World Aid Walk — </span>
               <span class="hero-big block" data-split data-text="hero.bigText">MAY 3</span>
               <span class="hero-year mt-1 block text-[clamp(3.2rem,11vw,7.5rem)] leading-none" data-text="hero.smallText" data-hero-in>2027</span>
@@ -155,9 +153,11 @@
          ============================================================= -->
     <section aria-label="World Aid Walk in numbers" class="relative z-10 -mt-14 sm:-mt-16">
       <div class="container-x">
-        <div class="card grid grid-cols-2 divide-navy/10 overflow-hidden p-2 shadow-lift lg:grid-cols-4 lg:divide-x" data-stats data-reveal></div>
-        <!-- headline sponsor strip -->
-        <div class="mt-6 flex justify-center" data-sponsor-ribbon></div>
+        <div class="relative" data-reveal>
+          <div class="card grid grid-cols-2 divide-navy/10 overflow-hidden p-2 pb-6 shadow-lift lg:grid-cols-4 lg:divide-x" data-stats></div>
+          <!-- "Sponsored by" pill sitting on the bottom edge of the card -->
+          <div class="absolute inset-x-0 bottom-0 flex translate-y-1/2 justify-center px-4" data-sponsor-ribbon></div>
+        </div>
       </div>
     </section>
 

@@ -438,12 +438,10 @@
     if (rib && featured) {
       const small = featured.logoSmall || featured.logo;
       rib.innerHTML = `
-      <a href="#sponsors" class="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-5 shadow-soft ring-1 ring-navy/[0.06] transition hover:-translate-y-0.5 hover:shadow-lift" data-reveal>
-        ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-10 w-10 rounded-full" />` : ""}
-        <span class="flex flex-col whitespace-nowrap leading-tight sm:flex-row sm:items-center sm:gap-3">
-          <span class="text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-navy/50">${esc(featured.role || "Headline sponsor")}</span>
-          <span class="font-display text-sm text-navy">${esc(featured.name)}</span>
-        </span>
+      <a href="#sponsors" class="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white py-1 pl-1 pr-4 shadow-soft ring-1 ring-navy/[0.08] transition hover:-translate-y-0.5 hover:shadow-lift">
+        ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-7 w-7 rounded-full" />` : ""}
+        <span class="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-navy/50">Sponsored by</span>
+        <span class="font-display text-[0.8rem] text-navy">${esc(featured.name)}</span>
       </a>`;
     }
 
@@ -451,7 +449,10 @@
     const host = $("[data-sponsors]");
     if (!host) return;
     host.innerHTML = rest.map((s, i) => `
-      <a href="${esc(s.url)}"${ext(s.url)} class="card group flex gap-4 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lift" data-reveal style="--d:${i * 0.08}s">
+      <a href="${esc(s.url)}"${ext(s.url)} class="card group relative flex gap-4 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lift ${s.badge ? "pr-24 sm:pr-28 ring-2 ring-lime/40" : ""}" data-reveal style="--d:${i * 0.08}s">
+        ${s.badge ? `<span class="absolute -right-2 -top-4 grid h-[5.75rem] w-[5.75rem] rotate-[8deg] place-items-center rounded-full bg-lime text-center text-navy shadow-[0_14px_30px_-10px_rgba(127,184,41,0.9)] ring-4 ring-white transition duration-500 group-hover:rotate-[-4deg] group-hover:scale-105 sm:-right-3 sm:-top-5 sm:h-24 sm:w-24">
+          <span class="leading-none"><span class="block whitespace-nowrap font-display text-[0.95rem] sm:text-base">${esc(s.badge)}</span>${s.badgeText ? `<span class="mt-1 block px-2 text-[0.58rem] font-extrabold uppercase leading-tight tracking-wider">${esc(s.badgeText)}</span>` : ""}</span>
+        </span>` : ""}
         <span class="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-navy text-lime transition group-hover:rotate-[-8deg] group-hover:bg-lime group-hover:text-navy"><span class="h-6 w-6">${ICONS[s.icon] || ICONS.heart}</span></span>
         <span class="block">
           <span class="block text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-lime-700">${esc(s.role)}</span>
