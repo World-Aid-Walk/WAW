@@ -438,10 +438,11 @@
     if (rib && featured) {
       const small = featured.logoSmall || featured.logo;
       rib.innerHTML = `
-      <a href="#sponsors" class="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white py-1 pl-1 pr-4 shadow-soft ring-1 ring-navy/[0.08] transition hover:-translate-y-0.5 hover:shadow-lift">
-        ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-7 w-7 rounded-full" />` : ""}
-        <span class="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-navy/50">Sponsored by</span>
-        <span class="font-display text-[0.8rem] text-navy">${esc(featured.name)}</span>
+      <a href="#sponsors" class="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy py-1.5 pl-1.5 pr-4 text-white shadow-lift ring-4 ring-white transition duration-300 hover:-translate-y-0.5 hover:bg-navy-600 sm:gap-3 sm:pr-6">
+        ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-8 w-8 rounded-full ring-2 ring-white/20 max-[340px]:hidden sm:h-11 sm:w-11" />` : ""}
+        <span class="text-[0.55rem] font-extrabold uppercase tracking-[0.12em] text-lime-300 sm:text-[0.7rem] sm:tracking-[0.16em]">Sponsored by</span>
+        <span class="font-display text-[0.78rem] sm:text-base">${esc(featured.name)}</span>
+        <span class="hidden h-4 w-4 text-lime transition group-hover:translate-x-0.5 sm:block">${ICONS.arrow}</span>
       </a>`;
     }
 
