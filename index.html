@@ -4,24 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>World Aid Walk Guernsey · Fighting Poverty with Heart &amp; Sole</title>
-  <meta name="description" content="The World Aid Walk is Guernsey's charity walk since 1970. Choose a 20 km or 10 km Guernsey coastal walk or the 8.5 km Herm walk and help fight poverty — every £1 raised is doubled." />
+  <meta name="description" content="Guernsey's charity walk, every May bank holiday Monday since 1970. Walk 20 km or 10 km along the north coast or 8.5 km around Herm. Every £1 raised is doubled." />
   <link rel="canonical" href="https://www.worldaidwalk.org.gg/" />
   <meta name="theme-color" content="#272151" />
 
   <!-- Social share preview (Facebook, WhatsApp, LinkedIn, X) — edit text here -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="World Aid Walk" />
-  <meta property="og:title" content="World Aid Walk Guernsey · May 3 2027" />
-  <meta property="og:description" content="Guernsey's charity walk since 1970. Walk 20 km, 10 km or Herm's 8.5 km loop and help fight poverty with heart & sole." />
+  <meta property="og:title" content="World Aid Walk Guernsey · May bank holiday Monday" />
+  <meta property="og:description" content="Guernsey's charity walk since 1970. Walk 20 km, 10 km or Herm's 8.5 km loop. Every £1 raised is doubled." />
   <meta property="og:url" content="https://www.worldaidwalk.org.gg/" />
   <meta property="og:image" content="https://www.worldaidwalk.org.gg/assets/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="World Aid Walk — May 3 2027 — Fighting Poverty with Heart & Sole" />
+  <meta property="og:image:alt" content="World Aid Walk, May 3 2027. Fighting Poverty with Heart &amp; Sole" />
   <meta property="og:locale" content="en_GB" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@WorldAidWalk" />
-  <meta name="twitter:title" content="World Aid Walk Guernsey · May 3 2027" />
+  <meta name="twitter:title" content="World Aid Walk Guernsey · May bank holiday Monday" />
   <meta name="twitter:description" content="Guernsey's charity walk since 1970. Every £1 raised is doubled." />
   <meta name="twitter:image" content="https://www.worldaidwalk.org.gg/assets/images/og-image.jpg" />
 
@@ -41,7 +41,8 @@
   <script>document.documentElement.classList.replace("no-js", "js");</script>
   <noscript><style>.js [data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 
-  <!-- Search engines: event details (update the date/prices each year) -->
+  <!-- Search engines: event details. main.js updates the date automatically;
+       update the prices here if they change. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,7 +78,7 @@
     <!-- =============================================================
          HERO
          ============================================================= -->
-    <section id="top" class="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy-900 text-white">
+    <section id="top" class="hero-bg grain relative isolate flex min-h-[100svh] items-end overflow-hidden text-white">
       <!-- Hero video: sources are here so the browser starts loading them straight away.
            Phones get the lighter hero-mobile.mp4. To swap the video, replace the files in assets/video
            (keep the same names) — or change the paths here AND in config.js. -->
@@ -87,48 +88,42 @@
       </video>
       <div class="hero-overlay absolute inset-0 -z-10"></div>
 
-      <!-- glowing blobs -->
-      <div class="pointer-events-none absolute -right-40 top-24 -z-10 h-[32rem] w-[32rem] rounded-full bg-lime/20 blur-3xl"></div>
-
-      <div class="container-x relative w-full pb-32 pt-32 sm:pb-36 lg:pb-40" data-hero-content>
+      <div class="container-x relative w-full pb-28 pt-28 sm:pb-36 sm:pt-32 lg:pb-40" data-hero-content>
         <div class="grid items-end gap-10 lg:grid-cols-12">
           <div class="lg:col-span-8">
             <h1 class="font-display uppercase">
-              <span class="sr-only">World Aid Walk — </span>
+              <span class="sr-only">World Aid Walk, </span>
               <span class="hero-big block" data-split data-text="hero.bigText">MAY 3</span>
               <span class="hero-year mt-1 block text-[clamp(3.2rem,11vw,7.5rem)] leading-none" data-text="hero.smallText" data-hero-in>2027</span>
             </h1>
 
-            <p class="mt-5 font-hand text-[clamp(2rem,5.2vw,3.25rem)] leading-tight text-white" data-hero-in>
+            <p class="hero-slogan mt-5 font-hand text-[clamp(2rem,5.2vw,3.25rem)] leading-tight text-white" data-hero-in>
               <span data-text="event.slogan">Fighting Poverty with Heart &amp; Sole</span>
             </p>
+            <p class="mt-4 max-w-xl text-base font-medium leading-relaxed text-white/80 sm:text-lg" data-html="hero.text" data-hero-in>Bank holiday Monday. Walk 20 km or 10 km along Guernsey's north coast, or 8.5 km around Herm.</p>
 
-            <div class="mt-9 flex flex-wrap items-center gap-3 sm:gap-4" data-hero-in>
-              <a class="btn btn-lime px-8 py-4 text-base" data-href="hero.primaryButton.href">
-                <span data-text="hero.primaryButton.label">Register Now</span>
-                <svg class="btn-arrow h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" data-hero-in>
+              <a class="btn btn-lime px-8 py-4 text-base" data-href="hero.primaryButton.href" href="#enter">
+                <span data-text="hero.primaryButton.label">Enter the walk</span>
+                <svg class="btn-arrow h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a class="btn btn-glass px-7 py-4 text-base" data-href="hero.secondaryButton.href">
-                <span data-text="hero.secondaryButton.label">Walk info</span>
+              <a class="hero-link font-bold text-white" data-href="hero.secondaryButton.href" href="#walk-info">
+                <span data-text="hero.secondaryButton.label">See the routes</span>
               </a>
             </div>
           </div>
 
           <!-- logo + countdown -->
-          <div class="flex flex-col items-start gap-6 lg:col-span-4 lg:items-end" data-hero-in>
-            <div class="relative hidden lg:block">
-              <div class="absolute inset-4 rounded-full bg-lime/40 blur-2xl"></div>
-              <img src="assets/images/logo.webp" alt="World Aid Walk logo" width="512" height="512" loading="lazy" class="relative h-56 w-56 animate-float drop-shadow-2xl xl:h-64 xl:w-64" />
-              <span class="absolute -left-6 top-6 rotate-[-14deg] rounded-full bg-lime px-4 py-2 font-display text-sm uppercase text-navy shadow-lg" data-text="hero.sticker">Since 1970</span>
-            </div>
+          <div class="flex flex-col items-start gap-7 lg:col-span-4 lg:items-end" data-hero-in>
+            <img src="assets/images/logo.webp" alt="World Aid Walk logo" width="512" height="512" loading="lazy" decoding="async" class="hidden h-56 w-56 drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)] lg:block xl:h-64 xl:w-64" />
 
-            <div class="w-full max-w-sm rounded-3xl border border-white/15 bg-navy-900/55 p-4 sm:p-5" data-countdown>
-              <p class="mb-3 text-[0.7rem] font-extrabold uppercase tracking-[0.22em] text-lime-300">Countdown to walk day</p>
-              <div class="grid grid-cols-4 gap-2 text-center">
-                <div class="rounded-2xl bg-white/10 py-2.5"><span class="block font-display text-2xl tabular-nums sm:text-3xl" data-cd="d">--</span><span class="text-[0.65rem] font-bold uppercase tracking-wider text-white/70">Days</span></div>
-                <div class="rounded-2xl bg-white/10 py-2.5"><span class="block font-display text-2xl tabular-nums sm:text-3xl" data-cd="h">--</span><span class="text-[0.65rem] font-bold uppercase tracking-wider text-white/70">Hrs</span></div>
-                <div class="rounded-2xl bg-white/10 py-2.5"><span class="block font-display text-2xl tabular-nums sm:text-3xl" data-cd="m">--</span><span class="text-[0.65rem] font-bold uppercase tracking-wider text-white/70">Mins</span></div>
-                <div class="rounded-2xl bg-white/10 py-2.5"><span class="block font-display text-2xl tabular-nums sm:text-3xl" data-cd="s">--</span><span class="text-[0.65rem] font-bold uppercase tracking-wider text-white/70">Secs</span></div>
+            <div class="hero-countdown w-full max-w-sm" data-countdown>
+              <p class="text-sm font-bold text-white/75" data-countdown-label>Countdown to walk day</p>
+              <div class="mt-2 flex items-end text-white" role="timer" aria-live="off">
+                <div class="cd-unit"><span class="cd-num" data-cd="d">--</span><span class="cd-lab">days</span></div>
+                <div class="cd-unit"><span class="cd-num" data-cd="h">--</span><span class="cd-lab">hrs</span></div>
+                <div class="cd-unit"><span class="cd-num" data-cd="m">--</span><span class="cd-lab">mins</span></div>
+                <div class="cd-unit"><span class="cd-num" data-cd="s">--</span><span class="cd-lab">secs</span></div>
               </div>
             </div>
           </div>
@@ -138,23 +133,20 @@
       <!-- footprints walking across the bottom of the hero -->
       <div class="walk-trail bottom-24 left-[4%] hidden opacity-80 sm:block" style="--len: 92vw" data-trail data-steps="22" data-color="#7fb829" data-size="18"></div>
 
-      <!-- scroll cue -->
-      <a href="#walk-info" class="absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-white/70 transition hover:text-white md:flex" aria-label="Scroll to walk information">
-        Scroll
-        <span class="flex h-10 w-6 justify-center rounded-full border-2 border-white/40 pt-2"><span class="h-2 w-1 animate-bounce-soft rounded-full bg-lime"></span></span>
-      </a>
-
       <!-- curved bottom edge -->
       <svg class="absolute -bottom-px left-0 w-full text-white" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 90V40c160 30 360 48 720 48S1280 70 1440 40v50Z"/></svg>
     </section>
 
     <!-- =============================================================
-         STATS STRIP
+         CHARITIES STRIP (logos come from the charities list in config.js)
          ============================================================= -->
-    <section aria-label="World Aid Walk in numbers" class="relative z-10 -mt-14 sm:-mt-16">
+    <section aria-label="The charities you're walking for" class="relative z-10 -mt-14 sm:-mt-16">
       <div class="container-x">
         <div class="relative" data-reveal>
-          <div class="card grid grid-cols-2 divide-navy/10 overflow-hidden p-2 pb-8 shadow-lift lg:grid-cols-4 lg:divide-x" data-stats></div>
+          <div class="card px-5 pb-12 pt-6 shadow-lift sm:px-8 sm:pb-12 sm:pt-7 lg:flex lg:items-center lg:gap-10 lg:pb-10 lg:pt-8" data-charity-strip>
+            <p class="font-display text-xl leading-tight text-navy sm:text-2xl lg:w-48 lg:flex-none" data-text="charities.stripText">Every pound raised goes to</p>
+            <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 lg:mt-0 lg:flex-1" data-strip-list></ul>
+          </div>
           <!-- "Sponsored by" pill sitting on the bottom edge of the card -->
           <div class="absolute inset-x-0 bottom-0 flex translate-y-1/2 justify-center sm:px-4" data-sponsor-ribbon></div>
         </div>
@@ -168,18 +160,18 @@
       <div class="walk-trail left-[-60px] top-40 hidden opacity-60 lg:block" style="--len: 340px; transform: rotate(18deg)" data-trail data-steps="9" data-color="#272151" data-size="16" data-op="0.25"></div>
 
       <div class="container-x">
-        <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <span class="eyebrow">Choose your route</span>
-          <h2 class="section-title mt-5" data-text="walkInfo.title">Walk Information</h2>
-          <p class="mt-5 text-lg text-navy/70" data-text="walkInfo.intro"></p>
-        </div>
-
-        <!-- floating Guernsey / Herm toggle -->
-        <div class="mt-10 flex justify-center" data-reveal="zoom">
-          <div class="island-toggle animate-float-slow" data-island-toggle data-active="guernsey" role="group" aria-label="Choose island">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div class="lg:col-span-7">
+            <h2 class="section-title" data-text="walkInfo.title">Walk information</h2>
+            <p class="mt-5 max-w-xl text-lg text-navy/70" data-text="walkInfo.intro"></p>
+          </div>
+          <!-- Guernsey / Herm toggle -->
+          <div class="lg:col-span-5 lg:flex lg:justify-end">
+          <div class="island-toggle" data-island-toggle data-active="guernsey" role="group" aria-label="Choose island">
             <span class="thumb" aria-hidden="true"></span>
             <button type="button" data-island="guernsey" aria-pressed="true"><span class="dot"></span><span data-text="walkInfo.islands.guernsey.label">Guernsey</span></button>
             <button type="button" data-island="herm" aria-pressed="false"><span class="dot"></span><span data-text="walkInfo.islands.herm.label">Herm</span></button>
+          </div>
           </div>
         </div>
 
@@ -187,7 +179,6 @@
           <!-- 3D island -->
           <div class="lg:col-span-7">
             <div class="island-stage aspect-[1/1.02] sm:aspect-[5/4]" data-island-stage>
-              <div class="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(127,184,41,0.22),transparent_65%)]"></div>
               <div class="island-canvas island-float"></div>
               <div class="island-labels island-float"></div>
 
@@ -203,7 +194,7 @@
 
               <!-- distance badge -->
               <div class="absolute bottom-3 right-3 rounded-2xl bg-navy px-3 py-2 text-white shadow-lift sm:bottom-6 sm:right-6 sm:px-4 sm:py-3" data-island-badge>
-                <span class="block text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-lime-300" data-island-badge-label>Coastal route</span>
+                <span class="block text-xs font-semibold text-lime-300" data-island-badge-label>Coastal route</span>
                 <span class="block font-display text-base sm:text-xl" data-island-badge-text>Port Soif</span>
               </div>
 
@@ -217,12 +208,7 @@
           <!-- walk details -->
           <div class="lg:col-span-5">
             <div data-walk-panel aria-live="polite"></div>
-            <div class="mt-5 flex gap-4 rounded-3xl bg-lime/10 p-5 ring-1 ring-lime/30" data-reveal>
-              <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-lime text-navy">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-              </span>
-              <p class="text-[0.95rem] font-medium leading-relaxed text-navy/80" data-text="walkInfo.note"></p>
-            </div>
+            <p class="mt-6 max-w-md text-[0.95rem] font-medium leading-relaxed text-navy/70" data-text="walkInfo.note" data-reveal></p>
           </div>
         </div>
       </div>
@@ -241,13 +227,11 @@
           <div class="absolute -bottom-2 right-[-4%] w-[48%] rotate-[4deg] overflow-hidden rounded-3xl border-[6px] border-white shadow-lift sm:right-[-8%]">
             <img src="assets/images/photos/samba-band-start.webp" srcset="assets/images/photos/samba-band-start-640.webp 640w, assets/images/photos/samba-band-start.webp 960w" sizes="(min-width: 1024px) 280px, 45vw" decoding="async" alt="The samba band playing at the start of the walk" width="960" height="720" loading="lazy" class="aspect-[4/3] w-full object-cover" />
           </div>
-          <span class="absolute -left-3 -top-5 rotate-[-8deg] rounded-2xl bg-navy px-4 py-3 font-hand text-2xl text-lime shadow-lift sm:-left-6">est. 1970 ✦</span>
           <div class="walk-trail -bottom-10 left-[6%] opacity-90" style="--len: 300px; transform: rotate(-8deg)" data-trail data-steps="8" data-color="#7fb829" data-size="15"></div>
         </div>
 
         <div data-reveal="right">
-          <span class="eyebrow" data-text="story.eyebrow">A Guernsey tradition</span>
-          <h2 class="section-title mt-5" data-text="story.title"></h2>
+          <h2 class="section-title" data-text="story.title"></h2>
           <p class="mt-6 text-lg leading-relaxed text-navy/75" data-html="story.text"></p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a class="btn btn-navy" href="#charities">Who we support <svg class="btn-arrow h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -272,8 +256,7 @@
     <section id="charities" class="relative -mt-12 bg-cream pb-20 pt-28 sm:pb-28 sm:pt-36">
       <div class="container-x">
         <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <span class="eyebrow" data-text="charities.eyebrow">Where your money goes</span>
-          <h2 class="section-title mt-5" data-text="charities.title"></h2>
+          <h2 class="section-title" data-text="charities.title"></h2>
           <p class="mt-5 text-lg text-navy/70" data-text="charities.intro"></p>
         </div>
 
@@ -297,8 +280,7 @@
       <div class="container-x">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-5" data-reveal>
-            <span class="eyebrow" data-text="sponsors.eyebrow">Thank you</span>
-            <h2 class="section-title mt-5 !text-4xl sm:!text-5xl" data-text="sponsors.title"></h2>
+            <h2 class="section-title !text-4xl sm:!text-5xl" data-text="sponsors.title"></h2>
           </div>
           <p class="text-navy/70 lg:col-span-7" data-html="sponsors.intro" data-reveal></p>
         </div>
@@ -312,7 +294,7 @@
           <div class="flex items-center gap-3 font-display text-3xl" aria-hidden="true">
             <span class="grid h-16 w-16 place-items-center rounded-full bg-white shadow-soft">£1</span>
             <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="grid h-20 w-20 animate-float place-items-center rounded-full bg-navy text-lime shadow-lift">£2</span>
+            <span class="grid h-20 w-20 place-items-center rounded-full bg-navy text-lime shadow-lift">£2</span>
           </div>
         </div>
 
@@ -331,8 +313,7 @@
 
           <div class="grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
             <div class="lg:col-span-7">
-              <span class="eyebrow eyebrow-light" data-text="donate.eyebrow">Can't make it?</span>
-              <h2 class="mt-5 font-display text-4xl leading-[0.98] sm:text-5xl lg:text-6xl" data-text="donate.title"></h2>
+              <h2 class="font-display text-4xl leading-[0.98] sm:text-5xl lg:text-6xl" data-text="donate.title"></h2>
               <p class="mt-6 max-w-xl text-lg text-white/80" data-text="donate.text"></p>
               <div class="mt-8 flex flex-wrap items-center gap-4">
                 <a class="btn btn-lime px-8 py-4 text-base" data-link="donate" target="_blank" rel="noopener">
@@ -343,7 +324,7 @@
               </div>
             </div>
             <div class="relative hidden lg:col-span-5 lg:block">
-              <img src="assets/images/logo.webp" alt="" width="512" height="512" loading="lazy" class="ml-auto h-64 w-64 animate-float-slow drop-shadow-2xl" />
+              <img src="assets/images/logo.webp" alt="" width="512" height="512" loading="lazy" class="ml-auto h-64 w-64 drop-shadow-2xl" />
               <div class="walk-trail -left-10 bottom-0" style="--len: 300px; transform: rotate(-20deg)" data-trail data-steps="8" data-color="#ffffff" data-size="15" data-op="0.7"></div>
             </div>
           </div>
@@ -355,11 +336,10 @@
          ENTER / REGISTRATION
          ============================================================= -->
     <section id="enter" class="relative overflow-hidden py-24 sm:py-32">
-      <div class="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-lime/15 blur-3xl"></div>
       <div class="container-x">
         <div class="max-w-3xl" data-reveal>
           <span class="inline-flex items-center gap-2.5 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white" data-register-status>
-            <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime"></span></span>
+            <span class="inline-flex h-2.5 w-2.5 rounded-full bg-lime" data-status-dot></span>
             <span data-register-status-text></span>
           </span>
           <h2 class="section-title mt-6" data-text="register.title">Enter the walk</h2>
@@ -368,8 +348,8 @@
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <h3 class="mb-4 text-sm font-extrabold uppercase tracking-[0.2em] text-navy/50">Registration fees</h3>
-            <div class="grid gap-4 sm:grid-cols-2" data-fees></div>
+            <h3 class="mb-4 font-display text-xl text-navy">Entry fees</h3>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4" data-fees></div>
 
             <p class="mt-5 flex items-center gap-2 text-sm font-bold text-navy/70">
               <svg class="h-4 w-4 flex-none text-lime-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -384,16 +364,15 @@
           <div class="lg:col-span-5" data-reveal="right">
             <div class="relative mx-auto max-w-md">
               <div class="relative aspect-square">
-                <div class="absolute inset-[6%] rounded-full bg-gradient-to-br from-lime-300 to-lime-500"></div>
-                <div class="absolute inset-[6%] rounded-full border-[3px] border-dashed border-navy/20 animate-spin-slow"></div>
-                <img data-src="register.tshirt.back" alt="Back of the World Aid Walk t-shirt" width="699" height="638" loading="lazy" class="absolute right-[-4%] top-[8%] w-[62%] rotate-[10deg] animate-float-slow drop-shadow-[0_25px_25px_rgba(39,33,81,0.35)]" />
-                <img data-src="register.tshirt.front" alt="Front of the World Aid Walk t-shirt" width="699" height="636" loading="lazy" class="absolute bottom-[6%] left-[-2%] w-[70%] rotate-[-7deg] animate-float drop-shadow-[0_30px_30px_rgba(39,33,81,0.4)]" />
+                <div class="absolute inset-[6%] rounded-full bg-lime"></div>
+                <img data-src="register.tshirt.back" alt="Back of the World Aid Walk t-shirt" width="476" height="436" loading="lazy" decoding="async" class="tshirt absolute right-[-4%] top-[7%] w-[62%] rotate-[9deg] drop-shadow-[0_25px_25px_rgba(39,33,81,0.35)]" />
+                <img data-src="register.tshirt.front" alt="Front of the World Aid Walk t-shirt" width="482" height="440" loading="lazy" decoding="async" class="tshirt absolute bottom-[5%] left-[-2%] w-[70%] rotate-[-6deg] drop-shadow-[0_30px_30px_rgba(39,33,81,0.4)]" />
                 <span class="absolute left-[4%] top-[6%] grid h-24 w-24 rotate-[-12deg] place-items-center rounded-full bg-navy text-center text-white shadow-lift">
                   <span><span class="block font-display text-3xl leading-none text-lime" data-text="register.tshirt.price">£18</span><span class="text-[0.65rem] font-extrabold uppercase tracking-widest">t-shirt</span></span>
                 </span>
               </div>
               <div class="card -mt-4 p-6">
-                <h3 class="font-display text-2xl" data-text="register.tshirt.title">Walk T-shirt</h3>
+                <h3 class="font-display text-2xl" data-text="register.tshirt.title">Walk t-shirt</h3>
                 <p class="mt-2 text-navy/70" data-text="register.tshirt.text"></p>
               </div>
             </div>
@@ -406,17 +385,16 @@
          PREPARATION TIPS
          ============================================================= -->
     <section id="prepare" class="relative bg-cream py-24 sm:py-32">
-      <div class="container-x">
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-7" data-reveal>
-            <span class="eyebrow" data-text="prepare.eyebrow">Preparation</span>
-            <h2 class="section-title mt-5" data-text="prepare.title"></h2>
-          </div>
-          <div class="relative hidden h-24 lg:col-span-5 lg:block">
-            <div class="walk-trail right-0 top-6" style="--len: 380px" data-trail data-steps="10" data-color="#272151" data-size="16" data-op="0.35"></div>
+      <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <div class="lg:sticky lg:top-32" data-reveal>
+            <h2 class="section-title" data-text="prepare.title">Before you set off</h2>
+            <figure class="relative mt-10 hidden overflow-hidden rounded-4xl shadow-lift lg:block">
+              <img src="assets/images/photos/samba-band-start-640.webp" srcset="assets/images/photos/samba-band-start-640.webp 640w, assets/images/photos/samba-band-start.webp 960w" sizes="420px" alt="The samba band playing walkers off at the start" width="960" height="720" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+            </figure>
           </div>
         </div>
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-tips></div>
+        <ol class="tips-list lg:col-span-7" data-tips></ol>
       </div>
     </section>
   </main>

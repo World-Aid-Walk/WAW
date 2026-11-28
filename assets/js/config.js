@@ -3,7 +3,9 @@
    ---------------------------------------------------------------------
    • Change any text, date, price or link below and refresh the page.
    • Keep the quotes and commas exactly as they are around each value.
-   • {year} anywhere in a text is swapped for event.year automatically.
+   • These tags in any text fill themselves in from the walk date:
+       {year} → 2027   {walkDay} → Monday 3 May   {closeDay} → Sunday 2 May
+       {heroDate} → MAY 3
    • Text marked "(html ok)" can contain simple tags like <strong>.
    • Social share preview (Open Graph) text lives in the <head> of each
      .html file because Facebook/WhatsApp don't run JavaScript.
@@ -25,9 +27,11 @@ window.WAW_CONFIG = {
      THE EVENT
      ------------------------------------------------------------------ */
   event: {
-    year: "2027",
-    // Used for the countdown. Format: YYYY-MM-DDTHH:MM:SS+01:00 (Guernsey summer time)
-    countdownTo: "2027-05-03T09:30:00+01:00",
+    // "auto" = the early May bank holiday (the first Monday in May), worked out
+    // fresh every year. The day after the walk, the site moves on to next year's date.
+    // If the walk is ever moved, type the date instead, e.g. date: "2028-05-08"
+    date: "auto",
+    startTime: "09:30",        // countdown target (Guernsey time, 24-hour clock)
     showCountdown: true,
     slogan: "Fighting Poverty with Heart & Sole",
   },
@@ -57,17 +61,18 @@ window.WAW_CONFIG = {
     { label: "Donate", href: "#donate" },
     { label: "Prepare", href: "#prepare" },
   ],
-  navButton: { label: "Enter Now", href: "#enter" },
+  navButton: { label: "Enter now", href: "#enter" },
 
   /* ------------------------------------------------------------------
      HERO (the big video bit at the top)
      ------------------------------------------------------------------ */
   hero: {
-    bigText: "MAY 3",
+    bigText: "{heroDate}",
     smallText: "{year}",
-    sticker: "Since 1970",
-    primaryButton: { label: "Register Now", href: "#enter" },
-    secondaryButton: { label: "Walk info", href: "#walk-info" },
+    // short line under the slogan (html ok)
+    text: "Bank holiday Monday. Walk 20 km or 10 km along Guernsey's north coast, or 8.5 km around Herm.",
+    primaryButton: { label: "Enter the walk", href: "#enter" },
+    secondaryButton: { label: "See the routes", href: "#walk-info" },
     video: {
       // Easiest way to swap the video: replace the files in assets/video, keeping these names.
       // Keep it short (~20s), no audio, "web optimised"/faststart, under ~3MB (desktop) / ~1.5MB (mobile).
@@ -79,23 +84,12 @@ window.WAW_CONFIG = {
   },
 
   /* ------------------------------------------------------------------
-     NUMBERS STRIP (under the hero). number + prefix/suffix animate up.
-     ------------------------------------------------------------------ */
-  stats: [
-    { number: 1970, prefix: "", suffix: "", label: "First walk", plain: true },
-    { number: 500, prefix: "£", suffix: "k+", label: "Raised for charity" },
-    { number: 3, prefix: "", suffix: "", label: "Walks to choose from" },
-    { number: 2, prefix: "£1 → £", suffix: "", label: "Every £1 raised is doubled" },
-  ],
-
-  /* ------------------------------------------------------------------
      OUR STORY
      ------------------------------------------------------------------ */
   story: {
-    eyebrow: "A Guernsey tradition",
     title: "Over 50 years of walking to fight poverty",
     // (html ok)
-    text: "The World Aid Walk began in <strong>1970</strong> as a small local event organised by <strong>Roy Banniers</strong> and his friend <strong>Ken Wild</strong>. Since then it has grown into an island favourite — families, friends, teams and even a samba band — and has raised <strong>in excess of £500,000</strong> for charities fighting poverty around the world.",
+    text: "The World Aid Walk began in <strong>1970</strong> as a small local event organised by <strong>Roy Banniers</strong> and his friend <strong>Ken Wild</strong>. Since then it has grown into an island favourite. Families, friends, teams and even a samba band take part, and the walk has raised <strong>over £500,000</strong> for charities fighting poverty around the world.",
   },
 
   /* ------------------------------------------------------------------
@@ -104,9 +98,9 @@ window.WAW_CONFIG = {
      right-clicking a spot (Google shows latitude first, so swap them!).
      ------------------------------------------------------------------ */
   walkInfo: {
-    title: "Walk Information",
+    title: "Walk information",
     intro: "There are three walk options: Guernsey Full, Guernsey Half and Herm. Pick your island below.",
-    note: "Registration will close the day before the walk. We encourage all walkers to raise as much money as possible to help in the fight against poverty.",
+    note: "Registration closes the day before the walk. Please raise as much as you can: every £1 is doubled by match funding.",
     islands: {
       guernsey: {
         label: "Guernsey",
@@ -169,15 +163,16 @@ window.WAW_CONFIG = {
      name badge instead. Drop official logos in assets/images/logos/
      ------------------------------------------------------------------ */
   charities: {
-    eyebrow: "Where your money goes",
     title: "The charities you're walking for",
-    intro: "The World Aid Walk is proud to raise funds for these Guernsey registered charities.",
+    intro: "The money raised by the walk goes to these four Guernsey-registered charities.",
+    // the strip of logos under the hero
+    stripText: "Every pound raised goes to",
     items: [
       {
         name: "Christian Aid",
         logo: "assets/images/logos/christian-aid.webp",
         badgeStyle: "christian-aid",
-        text: "A worldwide charity working to sustain life and build better living conditions in areas of poverty. Local partners on the ground make sure aid reaches the people who need it most — right now supporting vulnerable and displaced people in Gaza and Ukraine.",
+        text: "A worldwide charity working to sustain life and build better living conditions in areas of poverty. Local partners make sure the aid arrives, and right now they're supporting vulnerable and displaced people in Gaza and Ukraine.",
         highlights: ["Worldwide projects", "Gaza & Ukraine relief"],
         url: "https://www.christianaid.org.uk/",
       },
@@ -185,7 +180,7 @@ window.WAW_CONFIG = {
         name: "The Tumaini Fund",
         logo: "assets/images/logos/tumaini-fund.webp",
         badgeStyle: "tumaini",
-        text: "Founded in Guernsey in 2003 and now also registered in the UK, USA and Canada. Tumaini supports AIDS orphans in Kagera, NW Tanzania — in their own communities, not orphanages — with education to degree or college level, clean water, decent housing and school buildings.",
+        text: "Founded in Guernsey in 2003 and now also registered in the UK, USA and Canada. Tumaini supports AIDS orphans in Kagera, NW Tanzania, in their own communities rather than orphanages. It pays for education to degree or college level, clean water, decent housing and school buildings.",
         highlights: ["Founded in Guernsey, 2003", "50,000 orphans supported"],
         url: "https://www.tumainifund.org.uk/",
       },
@@ -194,7 +189,7 @@ window.WAW_CONFIG = {
         logo: "assets/images/logos/this-is-epic.webp",
         logoBg: "#faa73f", // fills the logo box behind square logos (optional)
         badgeStyle: "epic",
-        text: "Empowers local organisations in Uganda and the Democratic Republic of Congo to run their own Village Savings and Loans projects — teaching groups to save, lend and invest in income-generating work, so families in extreme poverty can build a stable, sustainable future.",
+        text: "Helps local organisations in Uganda and the Democratic Republic of Congo run their own Village Savings and Loans groups. Members learn to save, lend to each other and invest in work that earns an income, so families in extreme poverty have something to fall back on.",
         highlights: ["Uganda & DR Congo", "Village Savings & Loans"],
         url: "https://www.thisisepic.org.uk/",
       },
@@ -214,7 +209,6 @@ window.WAW_CONFIG = {
      icon options: "scales", "globe", "runner"
      ------------------------------------------------------------------ */
   sponsors: {
-    eyebrow: "Thank you",
     title: "Our sponsors & supporters",
     // (html ok)
     intro: "The World Aid Walk is delighted to be sponsored by <strong>Number 10 Advocates</strong>, with match funding from the <strong>Guernsey Overseas Aid &amp; Development Commission</strong>. Their support keeps the walk running smoothly and means every penny raised goes straight to the charities.",
@@ -223,16 +217,17 @@ window.WAW_CONFIG = {
       {
         name: "Number 10 Advocates",
         role: "Headline sponsor",
-        featured: true, // shows as the big card + in the strip under the stats + footer
+        featured: true, // shows as the big card + the pill under the hero + footer
         logo: "assets/images/sponsors/number-10-advocates.webp",
         logoSmall: "assets/images/sponsors/number-10-advocates-96.webp",
         logoBg: "#707176", // same grey as the logo so it blends into the panel
         icon: "scales",
-        text: "A Guernsey law firm at 10 Lefebvre Street, by the Royal Court — nine dedicated lawyers delivering exceptional legal services with a personal touch.",
+        text: "A Guernsey law firm of nine lawyers at 10 Lefebvre Street, by the Royal Court.",
         url: "https://number10advocates.com/",
       },
       {
         name: "Overseas Aid & Development Commission",
+        short: "the Commission",   // used on the "Visit …" link
         role: "Match funding",
         badge: "£1 → £2", // little highlight bubble on the card (delete to hide)
         badgeText: "Every £1 doubled",
@@ -242,9 +237,10 @@ window.WAW_CONFIG = {
       },
       {
         name: "Rovers Athletic Club",
+        short: "Rovers AC",
         role: "Walk HQ",
         icon: "runner",
-        text: "Our home at Port Soif — a huge thank you to Rovers AC for their support of the World Aid Walk.",
+        text: "The walk starts and finishes at their clubhouse in Port Soif. Thank you, Rovers AC.",
         url: "http://www.roversac.com/",
       },
     ],
@@ -254,9 +250,8 @@ window.WAW_CONFIG = {
      DONATE
      ------------------------------------------------------------------ */
   donate: {
-    eyebrow: "Can't make it on the day?",
-    title: "Every step counts. Every pound doubles.",
-    text: "You don't have to walk to make a difference. Sponsor a walker or give directly — thanks to match funding, every £1 raised is doubled and goes straight to the charities fighting poverty.",
+    title: "Sponsor someone who's walking",
+    text: "Can't make it on the day? Sponsor a friend who's taking part, or give directly. Match funding doubles every £1, and it all goes to the charities.",
     buttonLabel: "Donate now",
     note: "Secure donations via SportsGiving",
   },
@@ -267,14 +262,18 @@ window.WAW_CONFIG = {
      ------------------------------------------------------------------ */
   register: {
     status: "open",
+    // The year the registration links above are for. When the site moves on to the
+    // next walk, it shows "opens soon" until you change this (and the links).
+    entriesYear: "2027",
+    closeTime: "16:00",       // entries close at this time the day before the walk, automatically
     statusText: {
-      open: "Registration for the {year} walk is NOW OPEN!",
-      soon: "Registration for the {year} walk opens soon",
-      closed: "Registration for the {year} walk has closed",
+      open: "Entries for the {year} walk are open",
+      soon: "Entries for the {year} walk open soon",
+      closed: "Entries for the {year} walk have closed",
     },
     title: "Enter the walk",
-    closes: "Registration will close at 4pm on Sunday 2nd May {year}.",
-    text: "You have the choice of two Guernsey walks as well as the beautiful walk in Herm. If the full 20 km route is too long, choose the half distance walk, or the 8.5 km Herm walk.",
+    closes: "Registration closes at 4pm on {closeDay} {year}.",
+    text: "There are two walks in Guernsey and one in Herm. If 20 km is too far, do the 10 km half or the 8.5 km Herm loop.",
     afterText: "Once registered, you'll be sent a confirmation with your unique Walker Number and a link to your personal online fundraising page.",
     fees: [
       { who: "Adult", age: "19+", price: "£15", latePrice: "£20" },
@@ -285,9 +284,9 @@ window.WAW_CONFIG = {
       { label: "Enter Herm", sub: "8.5 km island loop", link: "registerHerm" },
     ],
     tshirt: {
-      title: "Walk T-shirt",
+      title: "Walk t-shirt",
       price: "£18",
-      text: "Special World Aid Walk t-shirts are available to buy for just £18 when you register. Adult and children's sizes are available, but stock of each size is limited — register early to avoid disappointment.",
+      text: "Add the {year} walk t-shirt for £18 when you register. There are adult and children's sizes, but not many of each, so order early.",
       front: "assets/images/shirt/tshirt-front.webp",
       back: "assets/images/shirt/tshirt-back.webp",
     },
@@ -297,15 +296,14 @@ window.WAW_CONFIG = {
      PREPARATION TIPS  (icon options: shoe, firstaid, jacket, bottle, map, shield)
      ------------------------------------------------------------------ */
   prepare: {
-    eyebrow: "Preparation",
-    title: "Top six tips for the walk",
+    title: "Before you set off",
     tips: [
-      { icon: "shoe", title: "Wear comfortable shoes", text: "It's a long walk and an unsuitable pair of shoes will cause you lots of problems!" },
-      { icon: "firstaid", title: "First aid kit", text: "Bring a small first aid kit — plasters, suncream and so on." },
-      { icon: "jacket", title: "Dress appropriately", text: "Dress for the weather and the event. Rain? Bring a waterproof. Sun? Come prepared." },
+      { icon: "shoe", title: "Wear comfortable shoes", text: "It's a long walk, and the wrong shoes will give you blisters long before the finish." },
+      { icon: "firstaid", title: "First aid kit", text: "Bring a small first aid kit with plasters, suncream and anything else you might need." },
+      { icon: "jacket", title: "Dress appropriately", text: "Check the forecast. Bring a waterproof if it might rain, and a hat and suncream if it's sunny." },
       { icon: "bottle", title: "Food & drink", text: "Water is available at checkpoints, but bring enough food and drink for your own needs." },
       { icon: "map", title: "Know the route", text: "Get familiar with the route before you set off on the walk." },
-      { icon: "shield", title: "Be safe & sensible", text: "Marshals are at many stops and crossings, but stay aware of what's around you and of traffic. It's a walk — no running please!" },
+      { icon: "shield", title: "Be safe & sensible", text: "Marshals are at many stops and crossings, but stay aware of what's around you and of traffic. It's a walk, so no running please." },
     ],
   },
 
@@ -333,7 +331,7 @@ window.WAW_CONFIG = {
       intro: "The Walk simply couldn't happen without our volunteers.",
       // (html ok) — each item is a paragraph
       body: [
-        "The Guernsey World Aid Walk relies on many volunteers to make the event run smoothly and to ensure the safety of walkers. Without these people the Walk simply couldn't go ahead, and we are so grateful to everyone who gives up their time.",
+        "Volunteers run the checkpoints, look after walkers' safety and keep the day running smoothly. We are so grateful to everyone who gives up their time.",
         "As the Walk gets bigger we are always in need of additional volunteers to help with <strong>checkpoints</strong>, <strong>serving refreshments</strong> or <strong>marshalling</strong>.",
         "If you could help, please use our contact page and one of our team will be in touch.",
       ],

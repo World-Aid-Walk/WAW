@@ -8,7 +8,7 @@
 
   const W = window.WAW;
   if (!W) return;
-  const { CFG, ROOT, get, fmt, esc, ICONS, foot } = W;
+  const { CFG, ROOT, WALK, get, fmt, esc, ICONS, foot } = W;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gsap = window.gsap;
   if (gsap && window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
@@ -24,8 +24,9 @@
     const vid = $("[data-hero-video]");
     const v = get("hero.video") || {};
     if (!vid) return;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    if (saveData || reduced) {
+    const conn = navigator.connection || {};
+    const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+    if (slow || reduced) {
       // data saver / reduced motion: keep the poster, don't stream the video
       vid.removeAttribute("autoplay");
       vid.pause();
@@ -53,6 +54,11 @@
       vid.parentElement.style.background = `#130f2e url("${ROOT + (v.poster || "")}") center/cover`;
     });
 
+    // fade the video in over the poster once it's actually playing
+    const shown = () => vid.classList.add("is-playing");
+    if (vid.readyState >= 3 && !vid.paused) shown();
+    vid.addEventListener("playing", shown, { once: true });
+
     vid.muted = true;
     vid.defaultMuted = true;
     const tryPlay = () => { const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
@@ -67,13 +73,13 @@
     const box = $("[data-countdown]");
     if (!box) return;
     if (!get("event.showCountdown")) { box.remove(); return; }
-    const target = new Date(get("event.countdownTo")).getTime();
+    const target = WALK.start.getTime();
     if (isNaN(target)) { box.remove(); return; }
     const out = { d: $('[data-cd="d"]', box), h: $('[data-cd="h"]', box), m: $('[data-cd="m"]', box), s: $('[data-cd="s"]', box) };
     function tick() {
       let diff = Math.max(0, target - Date.now());
       if (diff === 0) {
-        box.querySelector("p").textContent = "It's walk day — good luck! 💚";
+        box.querySelector("[data-countdown-label]").textContent = "It's walk day. Good luck! 💚";
       }
       const d = Math.floor(diff / 864e5); diff -= d * 864e5;
       const h = Math.floor(diff / 36e5); diff -= h * 36e5;
@@ -94,7 +100,7 @@
     }
     if (!gsap || reduced) return;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".split-char", { yPercent: 115, rotate: 10, opacity: 0, duration: 1.3, stagger: 0.07 }, 0.15)
+    tl.from(".split-char", { yPercent: 110, opacity: 0, duration: 1.2, stagger: 0.06 }, 0.15)
       .from("[data-hero-in]", { y: 34, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.45);
 
     // hero text drifts + fades as you scroll away
@@ -107,39 +113,21 @@
   }
 
   /* ================================================================
-     STATS STRIP — numbers count up
+     CHARITIES STRIP — logos under the hero, each links to its card
      ================================================================ */
-  function renderStats() {
-    const host = $("[data-stats]");
+  const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function renderStrip() {
+    const host = $("[data-strip-list]");
     if (!host) return;
-    const stats = CFG.stats || [];
-    host.innerHTML = stats.map((s, i) => `
-      <div class="px-4 py-6 text-center sm:px-6 sm:py-8 ${i < 2 ? "border-b border-navy/10 lg:border-b-0" : ""} ${i % 2 === 0 ? "border-r border-navy/10 lg:border-r-0" : ""}">
-        <p class="font-display text-[2rem] leading-none text-navy sm:text-5xl">
-          <span class="text-lime-600">${esc(s.prefix || "")}</span><span data-count="${+s.number}" ${s.plain ? 'data-from="1900"' : ""}>${s.plain ? s.number : 0}</span><span class="text-lime-600">${esc(s.suffix || "")}</span>
-        </p>
-        <p class="mt-2 text-xs font-extrabold uppercase tracking-[0.14em] text-navy/55 sm:text-sm">${esc(fmt(s.label))}</p>
-      </div>`).join("");
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        $$("[data-count]", host).forEach((el) => {
-          const to = +el.dataset.count, from = +(el.dataset.from || 0);
-          if (reduced) { el.textContent = to; return; }
-          const t0 = performance.now(), dur = 1800;
-          const step = (t) => {
-            const k = Math.min(1, (t - t0) / dur);
-            const ease = 1 - Math.pow(1 - k, 4);
-            el.textContent = Math.round(from + (to - from) * ease);
-            if (k < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-      });
-    }, { threshold: 0.4 });
-    io.observe(host);
+    host.innerHTML = (get("charities.items") || []).map((c) => `
+      <li>
+        <a href="#charity-${slug(c.name)}" class="strip-item group flex flex-col items-start gap-2">
+          <span class="flex h-14 w-full items-center justify-center overflow-hidden rounded-2xl ring-1 ring-navy/10 transition duration-300 group-hover:ring-navy/30 sm:h-16" style="background:${esc(c.logoBg || "#fff")}">
+            ${c.logo ? `<img src="${esc(ROOT + c.logo)}" alt="" width="160" height="80" loading="lazy" decoding="async" class="h-full w-full object-contain ${c.logoBg ? "" : "p-2"}" />` : ""}
+          </span>
+          <span class="text-sm font-bold leading-tight text-navy underline decoration-transparent decoration-2 underline-offset-4 transition group-hover:decoration-lime">${esc(c.name)}</span>
+        </a>
+      </li>`).join("");
   }
 
   /* ================================================================
@@ -154,14 +142,11 @@
     const enterLink = key === "herm" ? get("links.registerHerm") : get("links.registerGuernsey");
     const row = (icon, label, value) => `
       <div class="flex items-start gap-3">
-        <span class="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-navy/[0.05] text-navy"><span class="h-[18px] w-[18px]">${ICONS[icon]}</span></span>
-        <div><dt class="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-navy/45">${label}</dt><dd class="font-bold leading-snug text-navy">${esc(fmt(value))}</dd></div>
+        <span class="mt-0.5 h-[18px] w-[18px] flex-none text-lime-600">${ICONS[icon]}</span>
+        <div><dt class="text-sm font-semibold text-navy/55">${label}</dt><dd class="font-bold leading-snug text-navy">${esc(fmt(value))}</dd></div>
       </div>`;
     return `
-      <div class="mb-5" data-panel-in>
-        <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-lime-700">${esc(isl.label)}</p>
-        <h3 class="mt-1 font-display text-2xl leading-tight sm:text-3xl">${esc(fmt(isl.tagline))}</h3>
-      </div>
+      <h3 class="mb-5 font-display text-2xl leading-tight sm:text-3xl" data-panel-in>${esc(fmt(isl.tagline))}</h3>
       <div class="space-y-4">
         ${(isl.walks || []).map((w) => `
         <article class="card relative overflow-hidden p-5 sm:p-6" data-panel-in>
@@ -288,16 +273,15 @@
     if (!list) return;
     const items = get("charities.items") || [];
     list.innerHTML = items.map((c, i) => `
-      <div class="relative pl-10 md:flex md:pl-0 ${i % 2 ? "md:justify-end" : ""} ${i > 0 ? "md:-mt-16" : ""}" data-charity-row>
+      <div id="charity-${slug(c.name)}" class="charity-row relative pl-10 md:flex md:pl-0 ${i % 2 ? "md:justify-end" : ""} ${i > 0 ? "md:-mt-16" : ""}" data-charity-row>
         <article class="card group relative overflow-hidden p-6 transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-8 md:w-[46%]" data-reveal="${i % 2 ? "right" : "left"}" data-charity-card>
-          <span class="pointer-events-none absolute right-5 top-3 font-display text-7xl text-navy/[0.05] transition duration-500 group-hover:text-lime/20">${pad(i + 1)}</span>
           <div class="flex items-center gap-4">
             <div class="h-[4.5rem] w-32 flex-none overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-navy/10">${logoBadge(c)}</div>
             <h3 class="font-display text-xl leading-tight sm:text-2xl">${esc(c.name)}</h3>
           </div>
           <p class="mt-5 leading-relaxed text-navy/75">${esc(fmt(c.text))}</p>
           <div class="mt-5 flex flex-wrap gap-2">${(c.highlights || []).map((h) => `<span class="chip"><span class="h-3.5 w-3.5 text-lime-600">${ICONS.check}</span>${esc(h)}</span>`).join("")}</div>
-          <a href="${esc(c.url)}"${ext(c.url)} class="btn btn-navy mt-6 py-3">Find out more <span class="btn-arrow h-4 w-4">${ICONS.external}</span></a>
+          <a href="${esc(c.url)}"${ext(c.url)} class="btn btn-navy mt-6 py-3">Visit ${esc(c.short || c.name.replace(/^The /, ""))} <span class="btn-arrow h-4 w-4">${ICONS.external}</span></a>
         </article>
       </div>`).join("");
   }
@@ -410,7 +394,7 @@
     const all = get("sponsors.items") || [];
     const featured = all.find((s) => s.featured);
     const rest = all.filter((s) => s !== featured);
-    const year = get("event.year");
+    const year = WALK.year;
 
     // big headline-sponsor card
     const feat = $("[data-sponsor-featured]");
@@ -425,7 +409,7 @@
             : `<span class="relative grid h-20 w-20 place-items-center rounded-3xl bg-navy text-lime"><span class="h-10 w-10">${ICONS[featured.icon] || ICONS.heart}</span></span>`}
         </span>
         <span class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-          <span class="inline-flex w-fit items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-lime-700">${esc(featured.role || "Headline sponsor")} · ${esc(year)}</span>
+          <span class="block text-sm font-bold text-lime-700">${esc(featured.role || "Headline sponsor")}, ${esc(year)}</span>
           <span class="mt-3 block font-display text-3xl leading-[1.02] sm:text-4xl">${esc(featured.name)}</span>
           <span class="mt-3 block max-w-xl leading-relaxed text-navy/70">${esc(fmt(featured.text))}</span>
           <span class="mt-5 inline-flex items-center gap-1.5 font-extrabold text-navy">Visit ${esc(featured.name)} <span class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">${ICONS.external}</span></span>
@@ -440,7 +424,7 @@
       rib.innerHTML = `
       <a href="#sponsors" class="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy py-1.5 pl-1.5 pr-4 text-white shadow-lift ring-4 ring-white transition duration-300 hover:-translate-y-0.5 hover:bg-navy-600 sm:gap-3 sm:pr-6">
         ${small ? `<img src="${esc(ROOT + small)}" alt="" width="96" height="96" class="h-8 w-8 rounded-full ring-2 ring-white/20 max-[340px]:hidden sm:h-11 sm:w-11" />` : ""}
-        <span class="text-[0.55rem] font-extrabold uppercase tracking-[0.12em] text-lime-300 sm:text-[0.7rem] sm:tracking-[0.16em]">Sponsored by</span>
+        <span class="text-xs font-semibold text-lime-300 sm:text-sm">Sponsored by</span>
         <span class="font-display text-[0.78rem] sm:text-base">${esc(featured.name)}</span>
         <span class="hidden h-4 w-4 text-lime transition group-hover:translate-x-0.5 sm:block">${ICONS.arrow}</span>
       </a>`;
@@ -456,10 +440,10 @@
         </span>` : ""}
         <span class="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-navy text-lime transition group-hover:rotate-[-8deg] group-hover:bg-lime group-hover:text-navy"><span class="h-6 w-6">${ICONS[s.icon] || ICONS.heart}</span></span>
         <span class="block">
-          <span class="block text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-lime-700">${esc(s.role)}</span>
+          <span class="block text-sm font-bold text-lime-700">${esc(s.role)}</span>
           <span class="mt-0.5 block font-display text-lg leading-tight">${esc(s.name)}</span>
           <span class="mt-1.5 block text-sm leading-relaxed text-navy/65">${esc(fmt(s.text))}</span>
-          <span class="mt-3 inline-flex items-center gap-1 text-sm font-extrabold text-navy">Find out more <span class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">${ICONS.external}</span></span>
+          <span class="mt-3 inline-flex items-center gap-1 text-sm font-extrabold text-navy">Visit ${esc(s.short || s.name)} <span class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">${ICONS.external}</span></span>
         </span>
       </a>`).join("");
   }
@@ -469,31 +453,34 @@
      ================================================================ */
   function renderRegister() {
     const R = get("register") || {};
-    const status = R.status || "open";
+    let status = R.status || "open";
+    if (status === "open") {
+      if (R.entriesYear && +WALK.year > +R.entriesYear) status = "soon";   // site has moved on to next year's walk
+      else if (Date.now() >= WALK.closeAt.getTime()) status = "closed";      // past the closing time
+    }
     const st = $("[data-register-status]");
     const stText = $("[data-register-status-text]");
     if (stText) stText.textContent = fmt((R.statusText || {})[status] || "");
     if (st && status !== "open") {
       st.classList.remove("bg-navy", "text-white");
       st.classList.add(status === "soon" ? "bg-lime" : "bg-navy/10", "text-navy");
-      st.querySelector(".animate-ping")?.remove();
+      st.querySelector("[data-status-dot]")?.classList.replace("bg-lime", status === "soon" ? "bg-navy" : "bg-navy/30");
     }
 
     const fees = $("[data-fees]");
     if (fees) fees.innerHTML = (R.fees || []).map((f, i) => {
       const dark = i === 0;
       return `
-      <div class="relative overflow-hidden rounded-4xl p-6 sm:p-7 ${dark ? "bg-navy text-white shadow-lift" : "card"}" data-reveal style="--d:${i * 0.1}s">
+      <div class="relative overflow-hidden rounded-3xl p-4 sm:rounded-4xl sm:p-7 ${dark ? "bg-navy text-white shadow-lift" : "card"}" data-reveal style="--d:${i * 0.1}s">
         <div class="pointer-events-none absolute -bottom-6 -right-2 rotate-[-20deg] ${dark ? "opacity-10" : "opacity-[0.06]"}">${foot("r", dark ? "#7fb829" : "#272151", 90)}</div>
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h4 class="font-display text-2xl">${esc(f.who)}</h4>
+            <h4 class="font-display text-xl sm:text-2xl">${esc(f.who)}</h4>
             <p class="text-sm font-bold ${dark ? "text-white/60" : "text-navy/55"}">${esc(f.age)}</p>
           </div>
-          <span class="rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider ${dark ? "bg-lime text-navy" : "bg-navy/[0.06] text-navy"}">Entry</span>
         </div>
-        <p class="mt-6 font-display text-6xl leading-none ${dark ? "text-lime" : "text-navy"}">${esc(f.price)}</p>
-        <div class="relative mt-6 flex items-center justify-between rounded-2xl px-4 py-3 text-sm ${dark ? "bg-white/10" : "bg-navy/[0.04]"}">
+        <p class="mt-4 font-display text-5xl leading-none sm:mt-6 sm:text-6xl ${dark ? "text-lime" : "text-navy"}">${esc(f.price)}</p>
+        <div class="relative mt-4 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-sm sm:mt-6 sm:px-4 sm:py-3 ${dark ? "bg-white/10" : "bg-navy/[0.04]"}">
           <span class="font-bold ${dark ? "text-white/75" : "text-navy/70"}">Late entry</span>
           <span class="font-display text-lg">${esc(f.latePrice)}</span>
         </div>
@@ -522,15 +509,29 @@
   function renderTips() {
     const host = $("[data-tips]");
     if (!host) return;
+    // each tip is a step down the page: left foot, right foot, left foot…
     host.innerHTML = (get("prepare.tips") || []).map((t, i) => `
-      <article class="card group relative overflow-hidden p-7 transition duration-500 hover:-translate-y-1.5 hover:shadow-lift" data-reveal style="--d:${(i % 3) * 0.08}s">
-        <div class="flex items-start justify-between">
-          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-lime/15 text-lime-700 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-lime group-hover:text-navy"><span class="h-7 w-7">${ICONS[t.icon] || ICONS.check}</span></span>
-          <span class="font-display text-5xl leading-none text-navy/[0.07]">${pad(i + 1)}</span>
+      <li class="tip ${i % 2 ? "tip--r" : "tip--l"}" data-reveal style="--d:${(i % 2) * 0.06}s">
+        <span class="tip-foot" aria-hidden="true">${foot(i % 2 ? "r" : "l", i % 2 ? "#7fb829" : "#272151", 26)}</span>
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl">${esc(t.title)}</h3>
+          <p class="mt-2 max-w-lg leading-relaxed text-navy/70">${esc(fmt(t.text))}</p>
         </div>
-        <h3 class="mt-6 font-display text-xl">${esc(t.title)}</h3>
-        <p class="mt-2 leading-relaxed text-navy/70">${esc(fmt(t.text))}</p>
-      </article>`).join("");
+      </li>`).join("");
+  }
+
+  /* ================================================================
+     SEARCH ENGINES — keep the event details in step with the date
+     ================================================================ */
+  function updateEventSchema() {
+    const tag = $('script[type="application/ld+json"]');
+    if (!tag) return;
+    try {
+      const data = JSON.parse(tag.textContent);
+      data.name = "World Aid Walk " + WALK.year;
+      data.startDate = WALK.start.toISOString().replace(".000Z", "Z");
+      tag.textContent = JSON.stringify(data);
+    } catch (e) { /* leave the static version */ }
   }
 
   /* ================================================================
@@ -539,7 +540,7 @@
   function renderMarquee() {
     const host = $("[data-marquee]");
     if (!host) return;
-    const words = [get("event.slogan"), "World Aid Walk " + get("event.year"), "Guernsey · Herm", "Since 1970"];
+    const words = [get("event.slogan"), "World Aid Walk " + WALK.year, "Guernsey · Herm", "Since 1970"];
     const one = words.map((w) => `<span class="flex items-center gap-6 px-6 font-display text-xl uppercase tracking-wide text-white sm:text-3xl"><span class="whitespace-nowrap">${esc(fmt(w))}</span><span class="flex rotate-90 gap-1">${foot("l", "#7fb829", 14)}${foot("r", "#7fb829", 14)}</span></span>`).join("");
     host.innerHTML = `<div class="flex">${one}</div><div class="flex" aria-hidden="true">${one}</div>`;
   }
@@ -563,7 +564,8 @@
   initHeroVideo();
   initCountdown();
   heroIntro();
-  renderStats();
+  renderStrip();
+  updateEventSchema();
   swapPanel(activeIsland, true);
   setBadge(activeIsland);
   initToggle();

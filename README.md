@@ -13,25 +13,32 @@ One-page site with a video hero, a floating 3D map of Guernsey & Herm, a footpri
 | Want to change… | Look for |
 |---|---|
 | Hero text, buttons, video | `hero` |
-| Walk date / countdown / year | `event` |
+| Walk date / countdown (automatic, see below) | `event` |
 | Registration, donate, social links | `links` |
 | Walk times, start & finish, map pins | `walkInfo` |
 | Charities (text, links, logos) | `charities` |
 | Sponsors | `sponsors` |
-| Fees, t-shirt, open/closed status | `register` |
+| Fees, t-shirt, open/closed status, which year the entry links are for | `register` |
 | Prep tips | `prepare` |
 | Volunteer / Contact / Support / Privacy / Terms text | `pages` |
 
+### 📅 The walk date looks after itself
+The walk is on the early May bank holiday, so `event.date` is set to `"auto"`: the site works out the first Monday in May every year. The hero date, year, countdown, "registration closes" line and Google's event details all update themselves, and the day after the walk the site moves on to next year's date.
+
+- Walk moved one year? Type the date instead: `date: "2028-05-08"`, then set it back to `"auto"` afterwards.
+- Entries close automatically at `register.closeTime` (4pm) the day before.
+- When the site moves on to next year it says **"Entries open soon"** until you paste in the new Race Nation links and change `register.entriesYear` to the new year.
+- These tags work in any text: `{year}`, `{walkDay}` (Monday 3 May), `{closeDay}` (Sunday 2 May), `{heroDate}` (MAY 3).
+
 Tips:
-- `{year}` in any text is swapped for `event.year` automatically.
 - `register.status` can be `"open"`, `"soon"` or `"closed"` (closed greys out the entry buttons).
 - **Charity logos** live in `assets/images/logos/`. To change one, upload the new file and point that charity's `logo:` at it in config. Square logos look best with `logoBg` set to their background colour (see This Is EPIC).
 - **Hero video:** replace the files in `assets/video/`, keeping the same names: `hero.mp4` (desktop, 720p, ~3 MB), `hero-mobile.mp4` (phones, 540p, ~1.5 MB) and `hero-poster.jpg` (the first frame). Export them "web optimised" / faststart with no audio, or they'll load slowly. The paths are in `index.html` (for speed) and `config.js`.
 - **Map pins** use `[longitude, latitude]`. Google Maps shows *latitude, longitude* when you right-click — so swap them round.
 
 ### Things that are NOT in config.js
-- **Social share previews** (Open Graph title/description/image) — in the `<head>` of each `.html` file, because Facebook/WhatsApp don't run JavaScript.
-- **Event info for Google** (`<script type="application/ld+json">` in `index.html`) — update the date and prices each year.
+- **Social share previews** (Open Graph title/description/image): in the `<head>` of each `.html` file, because Facebook/WhatsApp don't run JavaScript. The text doesn't mention a date, but `assets/images/og-image.jpg` has "MAY 3 2027" on it, so swap that picture each year.
+- **Event prices for Google** (`<script type="application/ld+json">` in `index.html`): the date updates itself; change the prices there if they change.
 - `sitemap.xml` / `robots.txt` — update if the domain changes.
 
 ---

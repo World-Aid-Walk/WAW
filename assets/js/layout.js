@@ -12,7 +12,43 @@
 
   /* ---------- helpers ------------------------------------------------ */
   const get = (path, obj = CFG) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
-  const fmt = (v) => (typeof v === "string" ? v.replace(/\{year\}/g, get("event.year") || "") : v);
+
+  /* ---------- walk date --------------------------------------------
+     event.date "auto" = the early May bank holiday (first Monday in May).
+     Once walk day is over, it moves on to next year's. All maths in UTC;
+     Guernsey is on summer time (UTC+1) in May. */
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const firstMondayOfMay = (y) => { const d = new Date(Date.UTC(y, 4, 1)); return new Date(Date.UTC(y, 4, 1 + ((8 - d.getUTCDay()) % 7))); };
+  const WALK = (() => {
+    const E = CFG.event || {};
+    const [hh, mm] = String(E.startTime || "09:30").split(":").map(Number);
+    const fixed = E.date && E.date !== "auto" ? new Date(E.date + "T00:00:00Z") : null;
+    let day;
+    if (fixed && !isNaN(fixed)) day = fixed;
+    else {
+      const now = Date.now();
+      const y = new Date().getUTCFullYear();
+      day = firstMondayOfMay(y);
+      // walk day ends at midnight Guernsey time (23:00 UTC)
+      if (now >= day.getTime() + 23 * 36e5) day = firstMondayOfMay(y + 1);
+    }
+    const start = new Date(day.getTime() + ((hh || 0) - 1) * 36e5 + (mm || 0) * 6e4); // UTC+1
+    const close = new Date(day.getTime() - 864e5);
+    const [ch, cm] = String((CFG.register || {}).closeTime || "16:00").split(":").map(Number);
+    const closeAt = new Date(close.getTime() + ((ch || 0) - 1) * 36e5 + (cm || 0) * 6e4);
+    const nice = (d) => `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+    return {
+      day, start, closeAt,
+      year: String(day.getUTCFullYear()),
+      iso: day.toISOString().slice(0, 10),
+      walkDay: nice(day),
+      closeDay: nice(close),
+      heroDate: `${MONTHS[day.getUTCMonth()].slice(0, 3).toUpperCase()} ${day.getUTCDate()}`,
+    };
+  })();
+  const TOKENS = { year: WALK.year, walkDay: WALK.walkDay, closeDay: WALK.closeDay, heroDate: WALK.heroDate };
+  const fmt = (v) => (typeof v === "string" ? v.replace(/\{(year|walkDay|closeDay|heroDate)\}/g, (_, k) => TOKENS[k]) : v);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const isExternal = (u) => /^https?:\/\//i.test(u);
 
@@ -111,7 +147,7 @@
     const host = document.getElementById("site-nav");
     if (!host) return;
     const items = CFG.nav || [];
-    const btn = CFG.navButton || { label: "Enter Now", href: "#enter" };
+    const btn = CFG.navButton || { label: "Enter now", href: "#enter" };
     host.outerHTML = `
 <header class="site-nav ${IS_HOME ? "" : "is-solid"} fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4" data-nav>
   <div class="nav-shell mx-auto flex max-w-[90rem] items-center justify-between gap-3 rounded-full py-2 pl-2 pr-2 sm:pl-3">
@@ -201,11 +237,10 @@
     if (!host) return;
     const F = CFG.footer || {};
     const site = CFG.site || {};
-    const btn = CFG.navButton || { label: "Enter Now", href: "#enter" };
+    const btn = CFG.navButton || { label: "Enter now", href: "#enter" };
     host.outerHTML = `
 <footer class="relative z-10 -mt-10 overflow-hidden rounded-t-[2.5rem] bg-navy text-white sm:rounded-t-[3.5rem]">
-  <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-lime/10 blur-3xl"></div>
-  <div class="container-x relative pt-16 sm:pt-20">
+  <div class="container-x relative pb-4 pt-16 sm:pt-20">
     <div class="flex flex-col gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end lg:justify-between">
       <div class="flex items-center gap-5">
         <img src="${ROOT}assets/images/logo-192.webp" alt="World Aid Walk" width="512" height="512" loading="lazy" class="h-20 w-20 sm:h-24 sm:w-24" />
@@ -229,7 +264,7 @@
           const img = sp.logoSmall || sp.logo;
           return `<a href="${esc(sp.url)}" target="_blank" rel="noopener" class="mt-6 flex w-fit items-center gap-3 rounded-2xl bg-white/[0.06] p-2 pr-4 transition hover:bg-white/10">
             ${img ? `<img src="${ROOT}${esc(img)}" alt="" width="96" height="96" loading="lazy" class="h-11 w-11 rounded-xl" />` : ""}
-            <span><span class="block text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-lime-300">${esc(sp.role || "Headline sponsor")}</span><span class="block text-sm font-bold text-white">${esc(sp.name)}</span></span>
+            <span><span class="block text-xs font-semibold text-lime-300">${esc(sp.role || "Headline sponsor")}</span><span class="block text-sm font-bold text-white">${esc(sp.name)}</span></span>
           </a>`;
         })()}
       </div>
@@ -254,7 +289,6 @@
       <a ${linkAttrs("#top")} class="inline-flex items-center gap-2 font-bold text-white/80 transition hover:text-lime"><span class="h-4 w-4">${ICONS.up}</span> Back to top</a>
     </div>
   </div>
-  <p class="pointer-events-none select-none whitespace-nowrap text-center font-display text-[9.5vw] uppercase leading-[0.8] text-white/[0.04]" aria-hidden="true">Heart &amp; Sole</p>
 </footer>`;
     document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   }
@@ -281,7 +315,7 @@
   }
 
   /* ---------- expose for main.js + page scripts ---------------------- */
-  window.WAW = { CFG, ROOT, IS_HOME, get, fmt, esc, href, linkAttrs, isExternal, ICONS, foot, renderTrails, bind, initReveal, socialLinks };
+  window.WAW = { CFG, ROOT, IS_HOME, WALK, get, fmt, esc, href, linkAttrs, isExternal, ICONS, foot, renderTrails, bind, initReveal, socialLinks };
 
   renderNav();
   renderFooter();

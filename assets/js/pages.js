@@ -93,7 +93,7 @@
             <button type="button" class="btn btn-glass" data-copy="${esc(email)}">Copy address</button>
           </div>
           ${topics.length ? `
-          <p class="mt-10 text-xs font-extrabold uppercase tracking-[0.2em] text-lime-300">Or email us about…</p>
+          <p class="mt-10 text-sm font-bold text-lime-300">Or email us about…</p>
           <div class="mt-3 flex flex-wrap gap-2">${topics.map((t) => `<a href="${esc(mail(t))}" class="rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-lime hover:text-navy">${esc(t)}</a>`).join("")}</div>` : ""}
         </div>
 
@@ -126,7 +126,7 @@
       try {
         await navigator.clipboard.writeText(b.dataset.copy);
         const old = b.textContent;
-        b.textContent = "Copied! ✓";
+        b.textContent = "Copied ✓";
         setTimeout(() => (b.textContent = old), 1800);
       } catch (e) {
         location.href = "mailto:" + b.dataset.copy;
