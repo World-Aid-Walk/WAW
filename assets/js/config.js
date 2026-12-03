@@ -139,7 +139,7 @@ window.WAW_CONFIG = {
           {
             name: "Herm",
             distance: "8.5 km",
-            time: "9.30am",
+            time: "10am",
             start: "Herm Harbour (check in at The Ship before)",
             finish: "The Ship",
             badge: "Herm",
